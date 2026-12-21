@@ -1,0 +1,14 @@
+{
+  "id": "session-1797210639708",
+  "startedAt": "2026-12-14T01:10:39.708Z",
+  "cwd": "/Users/eloy/Library/Mobile Documents/com~apple~CloudDocs/Proyectos_Clientes/ARQTEGA/lp-arqtega",
+  "context": {},
+  "metrics": {
+    "edits": 0,
+    "commands": 0,
+    "tasks": 0,
+    "errors": 0
+  },
+  "endedAt": "2026-12-14T01:15:23.930Z",
+  "duration": 284223
+}

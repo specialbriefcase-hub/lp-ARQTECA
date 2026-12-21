@@ -23,7 +23,7 @@
 
 ## Local Server
 - **Always serve on localhost** — never screenshot a `file:///` URL.
-- Start the dev server: `node serve.mjs` (serves the project root at `http://localhost:5500`)
+- Start the dev server: `node serve.mjs` (serves the project root at `http://localhost:5501`)
 - `serve.mjs` lives in the project root. Start it in the background before taking any screenshots.
 - If the server is already running, do not start a second instance. 
 - Review in Chrome DevTools on mobile (Cmd+Shift+M)

@@ -24,24 +24,24 @@
           desc: 'Interior de la sala-comedor con doble altura, viguería de madera y bóveda catalana. Luz cálida controlada.',
         },
         {
-          src: '/src/brand_assets/proyecto1-maqueta-pa.jpeg',
-          title: 'Maqueta digital · Planta Alta',
-          desc: 'Axonométrica de planta alta. Tres recámaras, dos baños y terraza posterior con vista al patio.',
-        },
-        {
           src: '/src/brand_assets/proyecto1-maqueta-pb.jpeg',
           title: 'Maqueta digital · Planta Baja',
           desc: 'Axonométrica de planta baja. Vestíbulo, sala-comedor, cocina, estudio y baño de visitas.',
         },
         {
-          src: '/src/brand_assets/proyecto1-plano-pa.jpeg',
-          title: 'Plano ejecutivo · Planta Alta',
-          desc: 'Plano 2D de planta alta con cotas, niveles y referencias estructurales.',
+          src: '/src/brand_assets/proyecto1-maqueta-pa.jpeg',
+          title: 'Maqueta digital · Planta Alta',
+          desc: 'Axonométrica de planta alta. Tres recámaras, dos baños y terraza posterior con vista al patio.',
         },
         {
           src: '/src/brand_assets/proyecto1-plano-pb.jpeg',
           title: 'Plano ejecutivo · Planta Baja',
           desc: 'Plano 2D de planta baja con ejes, dimensiones y cuadro de áreas.',
+        },
+        {
+          src: '/src/brand_assets/proyecto1-plano-pa.jpeg',
+          title: 'Plano ejecutivo · Planta Alta',
+          desc: 'Plano 2D de planta alta con cotas, niveles y referencias estructurales.',
         },
       ],
     },
