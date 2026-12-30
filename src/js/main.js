@@ -4,72 +4,65 @@
 (() => {
   'use strict';
 
-  /* ---------------- Project data ---------------- */
-  // Order per project: cover, render, maqueta PA, maqueta PB, plano PA, plano PB
-  // Project 1 uses real brand assets; 2 and 3 use placehold.co branded tones.
+  /* ---------------- Portafolio: datos ---------------- */
+  // Cada vista es una lista: maqueta y plano tienen [planta baja, planta alta].
+  // Proyecto 1 usa las imágenes oficiales; 2 y 3 usan marcadores temporales.
+  // Carpeta propia: las imágenes del hero y de Nosotros no se tocan.
+  const asset = (file) => `/src/brand_assets/portafolio/${file}`;
+  // src: 2400 px (galería y pantallas grandes). small: 1280 px (celular).
+  const photo = (name, title, desc) => ({ src: asset(`${name}.jpeg`), small: asset(`${name}-1280.jpeg`), title, desc });
+  const temp = (label) => `https://placehold.co/1600x1000/2A2520/D4A574?text=${label}&font=playfair`;
+  const slide = (src, title, desc) => ({ src, title, desc });
+
   const PROJECTS = [
     {
-      id: 0,
       name: 'Casa Regional Mexicana',
-      cover: '/src/brand_assets/proyecto1-maqueta-pa.jpeg',
-      slides: [
-        {
-          src: '/src/brand_assets/proyecto1-render.jpeg',
-          title: 'Render exterior',
-          desc: 'Vista exterior principal. Fachada con bóveda de ladrillo, integración a patio y lenguaje regional contemporáneo.',
-        },
-        {
-          src: '/src/brand_assets/proyecto1-render-int.jpeg',
-          title: 'Render interior',
-          desc: 'Interior de la sala-comedor con doble altura, viguería de madera y bóveda catalana. Luz cálida controlada.',
-        },
-        {
-          src: '/src/brand_assets/proyecto1-maqueta-pb.jpeg',
-          title: 'Maqueta digital · Planta Baja',
-          desc: 'Axonométrica de planta baja. Vestíbulo, sala-comedor, cocina, estudio y baño de visitas.',
-        },
-        {
-          src: '/src/brand_assets/proyecto1-maqueta-pa.jpeg',
-          title: 'Maqueta digital · Planta Alta',
-          desc: 'Axonométrica de planta alta. Tres recámaras, dos baños y terraza posterior con vista al patio.',
-        },
-        {
-          src: '/src/brand_assets/proyecto1-plano-pb.jpeg',
-          title: 'Plano ejecutivo · Planta Baja',
-          desc: 'Plano 2D de planta baja con ejes, dimensiones y cuadro de áreas.',
-        },
-        {
-          src: '/src/brand_assets/proyecto1-plano-pa.jpeg',
-          title: 'Plano ejecutivo · Planta Alta',
-          desc: 'Plano 2D de planta alta con cotas, niveles y referencias estructurales.',
-        },
-      ],
+      views: {
+        exterior: [
+          photo('proyecto1-render', 'Render exterior', 'Vista exterior principal. Torre de piedra en el acceso y cubiertas inclinadas.'),
+        ],
+        interior: [
+          photo('proyecto1-render-int', 'Render interior', 'Interior de la sala-comedor con doble altura, viguería de madera y bóveda catalana. Luz cálida controlada.'),
+        ],
+        maqueta: [
+          photo('proyecto1-maqueta-pb', 'Maqueta digital · Planta Baja', 'Axonométrica de planta baja. Vestíbulo, sala-comedor, cocina y baño de visitas.'),
+          photo('proyecto1-maqueta-pa', 'Maqueta digital · Planta Alta', 'Axonométrica de planta alta. Tres recámaras, dos baños y sala de TV.'),
+        ],
+        plano: [
+          photo('proyecto1-plano-pb', 'Plano ejecutivo · Planta Baja', 'Plano 2D de planta baja con distribución y cotas.'),
+          photo('proyecto1-plano-pa', 'Plano ejecutivo · Planta Alta', 'Plano 2D de planta alta con cotas, niveles y referencias estructurales.'),
+        ],
+      },
     },
     {
-      id: 1,
       name: 'Residencia Minimalista',
-      cover: 'https://placehold.co/1600x1000/2A2520/D4A574?text=Proyecto+02&font=playfair',
-      slides: [
-        { src: 'https://placehold.co/1600x1000/2A2520/D4A574?text=Render+02-1&font=playfair', title: 'Render exterior', desc: 'Composición de volúmenes puros con paleta monocromática y planos de luz cenital.' },
-        { src: 'https://placehold.co/1600x1000/2A2520/D4A574?text=Render+02-2&font=playfair', title: 'Render interior', desc: 'Sala con doble altura, materiales cálidos y control lumínico estricto.' },
-        { src: 'https://placehold.co/1600x1000/2A2520/D4A574?text=Maqueta+02-PA&font=playfair', title: 'Maqueta digital · PA', desc: 'Axonométrica de planta alta. Recámara principal con vestidor y terraza privada.' },
-        { src: 'https://placehold.co/1600x1000/2A2520/D4A574?text=Maqueta+02-PB&font=playfair', title: 'Maqueta digital · PB', desc: 'Axonométrica de planta baja. Espacios sociales integrados a jardín.' },
-        { src: 'https://placehold.co/1600x1000/2A2520/D4A574?text=Plano+02-PA&font=playfair', title: 'Plano ejecutivo · PA', desc: 'Plano 2D de planta alta con cotas y cuadro de áreas.' },
-        { src: 'https://placehold.co/1600x1000/2A2520/D4A574?text=Plano+02-PB&font=playfair', title: 'Plano ejecutivo · PB', desc: 'Plano 2D de planta baja con ejes estructurales y niveles.' },
-      ],
+      views: {
+        exterior: [slide(temp('Proyecto+02'), 'Render exterior', 'Composición de volúmenes puros con paleta monocromática y planos de luz cenital.')],
+        interior: [slide(temp('Render+02-2'), 'Render interior', 'Sala con doble altura, materiales cálidos y control lumínico estricto.')],
+        maqueta: [
+          slide(temp('Maqueta+02-PB'), 'Maqueta digital · Planta Baja', 'Axonométrica de planta baja. Espacios sociales integrados a jardín.'),
+          slide(temp('Maqueta+02-PA'), 'Maqueta digital · Planta Alta', 'Axonométrica de planta alta. Recámara principal con vestidor y terraza privada.'),
+        ],
+        plano: [
+          slide(temp('Plano+02-PB'), 'Plano ejecutivo · Planta Baja', 'Plano 2D de planta baja con ejes estructurales y niveles.'),
+          slide(temp('Plano+02-PA'), 'Plano ejecutivo · Planta Alta', 'Plano 2D de planta alta con cotas y cuadro de áreas.'),
+        ],
+      },
     },
     {
-      id: 2,
       name: 'Local Comercial',
-      cover: 'https://placehold.co/1600x1000/2A2520/D4A574?text=Proyecto+03&font=playfair',
-      slides: [
-        { src: 'https://placehold.co/1600x1000/2A2520/D4A574?text=Render+03-1&font=playfair', title: 'Render exterior', desc: 'Fachada activa con doble altura y criterios de eficiencia energética.' },
-        { src: 'https://placehold.co/1600x1000/2A2520/D4A574?text=Render+03-2&font=playfair', title: 'Render interior', desc: 'Planta libre flexible con mezzanine y núcleo de servicios.' },
-        { src: 'https://placehold.co/1600x1000/2A2520/D4A574?text=Maqueta+03-PA&font=playfair', title: 'Maqueta digital · PA', desc: 'Axonométrica de mezzanine con zona de exposición y oficinas.' },
-        { src: 'https://placehold.co/1600x1000/2A2520/D4A574?text=Maqueta+03-PB&font=playfair', title: 'Maqueta digital · PB', desc: 'Axonométrica de planta baja con acceso principal y área de venta.' },
-        { src: 'https://placehold.co/1600x1000/2A2520/D4A574?text=Plano+03-PA&font=playfair', title: 'Plano ejecutivo · PA', desc: 'Plano 2D de mezzanine con instalación eléctrica y datos.' },
-        { src: 'https://placehold.co/1600x1000/2A2520/D4A574?text=Plano+03-PB&font=playfair', title: 'Plano ejecutivo · PB', desc: 'Plano 2D de planta baja con layout, instalaciones y acabados.' },
-      ],
+      views: {
+        exterior: [slide(temp('Proyecto+03'), 'Render exterior', 'Fachada activa con doble altura y criterios de eficiencia energética.')],
+        interior: [slide(temp('Render+03-2'), 'Render interior', 'Planta libre flexible con mezzanine y núcleo de servicios.')],
+        maqueta: [
+          slide(temp('Maqueta+03-PB'), 'Maqueta digital · Planta Baja', 'Axonométrica de planta baja con acceso principal y área de venta.'),
+          slide(temp('Maqueta+03-PA'), 'Maqueta digital · Planta Alta', 'Axonométrica de mezzanine con zona de exposición y oficinas.'),
+        ],
+        plano: [
+          slide(temp('Plano+03-PB'), 'Plano ejecutivo · Planta Baja', 'Plano 2D de planta baja con layout, instalaciones y acabados.'),
+          slide(temp('Plano+03-PA'), 'Plano ejecutivo · Planta Alta', 'Plano 2D de mezzanine con instalación eléctrica y datos.'),
+        ],
+      },
     },
   ];
 
@@ -241,88 +234,255 @@
     document.querySelectorAll('[data-reveal]').forEach((el) => el.classList.add('is-visible'));
   }
 
-  /* ---------------- Lightbox ---------------- */
+  /* ---------------- Portafolio: proyecto en primer plano ---------------- */
+  const pf = document.querySelector('[data-pf]');
+  const pfProjects = pf ? Array.from(pf.querySelectorAll('[data-project]')) : [];
+  // view/level: lo que pidió el usuario. shown: lo que realmente está en pantalla.
+  const viewState = { view: 'exterior', level: 0, request: 0, shown: ['exterior', 0] };
+
+  // Ancho al que se pinta la imagen; el navegador elige 1280 o 2400 px.
+  const PF_SIZES = '(min-width: 80rem) 1216px, calc(100vw - 2.5rem)';
+
+  const idOf = (el) => Number(el.getAttribute('data-project'));
+  const activeProject = () => pfProjects.find((el) => el.classList.contains('is-active'));
+
+  function setPressed(project, view, level) {
+    project.querySelectorAll('[data-pf-view]').forEach((b) => {
+      b.setAttribute('aria-pressed', String(b.getAttribute('data-pf-view') === view));
+    });
+    project.querySelectorAll('[data-pf-level]').forEach((b) => {
+      b.setAttribute('aria-pressed', String(Number(b.getAttribute('data-pf-level')) === level));
+    });
+    const levels = project.querySelector('.pf-levels');
+    levels.hidden = PROJECTS[idOf(project)].views[view].length < 2;
+  }
+
+  function buildImage(project, view, level) {
+    const data = PROJECTS[idOf(project)];
+    const item = data.views[view][level];
+    const img = document.createElement('img');
+    img.className = 'pf-img';
+    if (view === 'maqueta' || view === 'plano') img.classList.add('is-drawing');
+    img.alt = `${data.name}, ${item.title}`;
+    img.decoding = 'async';
+    if (item.small) {
+      img.sizes = PF_SIZES;
+      img.srcset = `${item.small} 1280w, ${item.src} 2400w`;
+    }
+    img.src = item.small || item.src;
+    return img;
+  }
+
+  function showViewError(project) {
+    const media = project.querySelector('.pf-media');
+    const note = document.createElement('p');
+    note.className = 'pf-status';
+    note.setAttribute('role', 'status');
+    media.appendChild(note);
+    note.textContent = 'No se pudo cargar esa imagen.';
+    setTimeout(() => note.remove(), 4000);
+  }
+
+  // Cambia la imagen de la vista solo cuando ya está descargada, con fundido.
+  function showView(view, level) {
+    const project = activeProject();
+    viewState.view = view;
+    viewState.level = level;
+    const request = ++viewState.request;
+    setPressed(project, view, level);
+
+    const img = buildImage(project, view, level);
+    img.onerror = () => {
+      if (request !== viewState.request) return;
+      // Se conserva la imagen anterior y el selector vuelve a lo que se ve.
+      [viewState.view, viewState.level] = viewState.shown;
+      setPressed(project, viewState.view, viewState.level);
+      showViewError(project);
+    };
+    img.onload = () => {
+      if (request !== viewState.request) return;
+      viewState.shown = [view, level];
+      const media = project.querySelector('.pf-media');
+      const previous = media.querySelectorAll('.pf-img');
+      media.insertBefore(img, media.querySelector('.pf-open'));
+      const removePrevious = () => previous.forEach((el) => el.remove());
+      if (reduceMotion || !img.animate) { removePrevious(); return; }
+      img.animate([{ opacity: 0 }, { opacity: 1 }], { duration: 420, easing: 'ease-out' })
+        .finished.then(removePrevious, removePrevious);
+    };
+  }
+
+  function resetToCover(project) {
+    const media = project.querySelector('.pf-media');
+    const cover = buildImage(project, 'exterior', 0);
+    media.querySelectorAll('.pf-img').forEach((el) => el.remove());
+    media.insertBefore(cover, media.querySelector('.pf-open'));
+    setPressed(project, 'exterior', 0);
+  }
+
+  let morphTurn = 0;
+
+  function promote(project) {
+    if (project === activeProject()) return;
+
+    const update = () => {
+      // Se consulta al aplicar el cambio: puede haber otra seleccion en curso.
+      const current = activeProject();
+      if (project === current) return;
+      viewState.request += 1; // descarta descargas pendientes
+      viewState.view = 'exterior';
+      viewState.level = 0;
+      viewState.shown = ['exterior', 0];
+      resetToCover(current);
+      current.classList.remove('is-active');
+      resetToCover(project);
+      project.classList.add('is-active', 'is-visible');
+      // El orden del DOM sigue al orden visual: primero el activo, luego por número.
+      const rest = pfProjects.filter((el) => el !== project).sort((a, b) => idOf(a) - idOf(b));
+      [project, ...rest].forEach((el) => pf.appendChild(el));
+      project.scrollIntoView({ block: 'start', behavior: 'instant' });
+      // El foco queda al inicio del proyecto para que Tab siga el orden visual.
+      project.querySelector('.pf-open').focus({ preventScroll: true });
+    };
+
+    if (!document.startViewTransition || reduceMotion) { update(); return; }
+
+    // Los nombres existen solo durante la transición, para no afectar al resto del sitio.
+    const named = pfProjects.map((el) => [el.querySelector('.pf-media'), `pf-media-${idOf(el)}`]);
+    named.push([document.getElementById('nav'), 'pf-nav']);
+    named.push([document.querySelector('.wa-float-container'), 'pf-wa']);
+    named.forEach(([el, name]) => { if (el) el.style.viewTransitionName = name; });
+    const turn = ++morphTurn;
+    // Si llega otra selección a media transición, solo la última limpia los nombres.
+    const clear = () => {
+      if (turn !== morphTurn) return;
+      named.forEach(([el]) => { if (el) el.style.viewTransitionName = ''; });
+    };
+    const transition = document.startViewTransition(update);
+    transition.ready.catch(() => {}); // una transicion reemplazada no es un error
+    transition.finished.then(clear, clear);
+  }
+
+  /* ---------------- Portafolio: galería ---------------- */
   const dlg = document.getElementById('lightbox');
   const lbImage = document.getElementById('lb-image');
   const lbProject = document.getElementById('lb-project');
   const lbTitle = document.getElementById('lb-title');
   const lbDesc = document.getElementById('lb-desc');
   const lbCounter = document.getElementById('lb-counter');
-  const btnClose = dlg && dlg.querySelector('[data-lb-close]');
-  const btnPrev = dlg && dlg.querySelector('[data-lb-prev]');
-  const btnNext = dlg && dlg.querySelector('[data-lb-next]');
-  const waFloat = document.getElementById('wa-float');
+  const lbStage = dlg && dlg.querySelector('[data-lb-stage]');
+  const VIEW_ORDER = ['exterior', 'interior', 'maqueta', 'plano'];
 
-  let lbProjectIndex = 0;
-  let lbSlideIndex = 0;
-  let lastFocused = null;
+  let lbSlides = [];
+  let lbIndex = 0;
+  let lbOpener = null;
+  let swipeStart = null;
+  let swiped = false;
+  let lbLoadingTimer = 0;
+  const lbStatus = document.getElementById('lb-status');
+  const isZoomed = () => Boolean(window.visualViewport) && window.visualViewport.scale > 1.01;
 
   function renderSlide() {
-    const project = PROJECTS[lbProjectIndex];
-    const slide = project.slides[lbSlideIndex];
-    lbImage.src = slide.src;
-    lbImage.alt = `${project.name} — ${slide.title}`;
-    lbProject.textContent = project.name;
-    lbTitle.textContent = slide.title;
-    lbDesc.textContent = slide.desc;
-    lbCounter.textContent = `${lbSlideIndex + 1} / ${project.slides.length}`;
-  }
-
-  function openLightbox(projectIndex) {
-    if (!dlg) return;
-    lbProjectIndex = projectIndex;
-    lbSlideIndex = 0;
-    renderSlide();
-    lastFocused = document.activeElement;
-    if (typeof dlg.showModal === 'function') dlg.showModal();
-    else dlg.setAttribute('open', '');
-    document.body.classList.add('no-scroll');
-    if (waFloat) waFloat.style.opacity = '0';
-    if (waFloat) waFloat.style.pointerEvents = 'none';
-    btnClose.focus();
-  }
-
-  function closeLightbox() {
-    if (!dlg) return;
-    if (typeof dlg.close === 'function' && dlg.open) dlg.close();
-    else dlg.removeAttribute('open');
-    document.body.classList.remove('no-scroll');
-    if (waFloat) { waFloat.style.opacity = ''; waFloat.style.pointerEvents = ''; }
-    if (lastFocused && typeof lastFocused.focus === 'function') lastFocused.focus();
-  }
-
-  function nextSlide() {
-    const len = PROJECTS[lbProjectIndex].slides.length;
-    lbSlideIndex = (lbSlideIndex + 1) % len;
-    renderSlide();
-  }
-  function prevSlide() {
-    const len = PROJECTS[lbProjectIndex].slides.length;
-    lbSlideIndex = (lbSlideIndex - 1 + len) % len;
-    renderSlide();
-  }
-
-  document.querySelectorAll('.portfolio-card').forEach((btn) => {
-    btn.addEventListener('click', () => {
-      const idx = parseInt(btn.getAttribute('data-project'), 10);
-      openLightbox(idx);
+    const item = lbSlides[lbIndex];
+    const name = lbProject.textContent;
+    // La imagen anterior se oculta de inmediato: nunca queda bajo el texto nuevo.
+    clearTimeout(lbLoadingTimer);
+    lbStatus.textContent = '';
+    lbImage.classList.add('is-loading');
+    lbLoadingTimer = setTimeout(() => { lbStatus.textContent = 'Cargando imagen...'; }, 300);
+    lbImage.onload = () => {
+      clearTimeout(lbLoadingTimer);
+      lbStatus.textContent = '';
+      lbImage.classList.remove('is-loading');
+    };
+    lbImage.onerror = () => {
+      clearTimeout(lbLoadingTimer);
+      lbStatus.textContent = 'No se pudo cargar la imagen.';
+    };
+    lbImage.src = item.src;
+    lbImage.alt = `${name}, ${item.title}`;
+    lbTitle.textContent = item.title;
+    lbDesc.textContent = item.desc;
+    lbCounter.textContent = `${lbIndex + 1} de ${lbSlides.length}`;
+    // Precarga las vecinas para que las flechas respondan sin espera
+    [1, -1].forEach((step) => {
+      new Image().src = lbSlides[(lbIndex + step + lbSlides.length) % lbSlides.length].src;
     });
-  });
+  }
 
-  if (btnClose) btnClose.addEventListener('click', closeLightbox);
-  if (btnNext) btnNext.addEventListener('click', nextSlide);
-  if (btnPrev) btnPrev.addEventListener('click', prevSlide);
+  function step(delta) {
+    lbIndex = (lbIndex + delta + lbSlides.length) % lbSlides.length;
+    renderSlide();
+  }
 
-  // Keyboard nav + Esc + click-outside-image closes
+  function openGallery(project, opener) {
+    if (!dlg || typeof dlg.showModal !== 'function') return;
+    const data = PROJECTS[idOf(project)];
+    lbSlides = VIEW_ORDER.flatMap((view) => data.views[view]);
+    const before = VIEW_ORDER.slice(0, VIEW_ORDER.indexOf(viewState.view))
+      .reduce((total, view) => total + data.views[view].length, 0);
+    lbIndex = before + viewState.level;
+    lbProject.textContent = data.name;
+    lbOpener = opener;
+    renderSlide();
+    dlg.showModal();
+    document.body.classList.add('no-scroll');
+    dlg.querySelector('[data-lb-close]').focus();
+  }
+
+  if (pf) {
+    pf.addEventListener('click', (e) => {
+      const button = e.target.closest('button');
+      if (!button) return;
+      const project = button.closest('[data-project]');
+      if (button.hasAttribute('data-pf-select')) promote(project);
+      else if (button.hasAttribute('data-pf-open')) openGallery(project, button);
+      else if (button.hasAttribute('data-pf-view')) showView(button.getAttribute('data-pf-view'), 0);
+      else if (button.hasAttribute('data-pf-level')) showView(viewState.view, Number(button.getAttribute('data-pf-level')));
+    });
+  }
+
   if (dlg) {
-    dlg.addEventListener('click', (e) => {
-      // close when clicking on backdrop area (not on figure / image / buttons)
-      if (e.target === dlg) closeLightbox();
+    dlg.querySelector('[data-lb-close]').addEventListener('click', () => dlg.close());
+    dlg.querySelector('[data-lb-prev]').addEventListener('click', () => step(-1));
+    dlg.querySelector('[data-lb-next]').addEventListener('click', () => step(1));
+
+    // Escape lo maneja <dialog>; este evento cubre todas las formas de cerrar.
+    dlg.addEventListener('close', () => {
+      document.body.classList.remove('no-scroll');
+      if (lbOpener) lbOpener.focus({ preventScroll: true });
     });
     dlg.addEventListener('keydown', (e) => {
-      if (e.key === 'ArrowRight') { e.preventDefault(); nextSlide(); }
-      else if (e.key === 'ArrowLeft') { e.preventDefault(); prevSlide(); }
-      else if (e.key === 'Escape') { e.preventDefault(); closeLightbox(); }
+      if (e.key === 'ArrowRight') { e.preventDefault(); step(1); }
+      else if (e.key === 'ArrowLeft') { e.preventDefault(); step(-1); }
     });
+
+    // Deslizar para cambiar de imagen; tocar fuera de la imagen para cerrar.
+    lbStage.addEventListener('pointerdown', (e) => {
+      swiped = false;
+      swipeStart = e.isPrimary ? { x: e.clientX, y: e.clientY } : null;
+    });
+    lbStage.addEventListener('pointercancel', () => { swipeStart = null; });
+    lbStage.addEventListener('pointerup', (e) => {
+      if (!swipeStart || !e.isPrimary) return;
+      const dx = e.clientX - swipeStart.x;
+      const dy = e.clientY - swipeStart.y;
+      swipeStart = null;
+      // Con zoom, arrastrar sirve para recorrer el plano, no para cambiar de imagen.
+      if (isZoomed()) return;
+      if (Math.abs(dx) > 48 && Math.abs(dx) > Math.abs(dy)) {
+        swiped = true;
+        step(dx < 0 ? 1 : -1);
+      }
+    });
+    lbStage.addEventListener('click', (e) => {
+      if (e.target === lbStage && !swiped) dlg.close();
+    });
+
+    if (window.visualViewport) {
+      window.visualViewport.addEventListener('resize', () => {
+        lbStage.classList.toggle('is-zoomed', isZoomed());
+      });
+    }
   }
 })();

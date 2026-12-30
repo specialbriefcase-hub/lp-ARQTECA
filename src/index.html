@@ -248,58 +248,123 @@
     <!-- ========== 5. PORTAFOLIO ========== -->
     <section id="portafolio" class="py-24 md:py-32 lg:py-40">
       <div class="mx-auto max-w-7xl px-5 md:px-8">
-        <div class="max-w-3xl" data-reveal>
-          <p class="text-accent text-xs tracking-[0.25em] uppercase font-semibold mb-5">Portafolio</p>
-          <h2 class="font-display font-bold tracking-tight text-4xl md:text-5xl lg:text-6xl leading-[1.08] text-ink">
-            Proyectos que hablan por sí solos.
-          </h2>
-          <p class="mt-6 text-ink-soft text-lg leading-[1.7] max-w-2xl">
-            Cada proyecto se entrega con renders, maquetas y planos ejecutivos. Toca una imagen para ver el recorrido completo.
+        <div class="border-t border-ink/15 pt-10 flex flex-col lg:flex-row lg:items-end lg:justify-between gap-6 lg:gap-16" data-reveal>
+          <div>
+            <p class="text-accent text-xs tracking-[0.25em] uppercase font-semibold mb-5">Portafolio</p>
+            <h2 class="font-display font-bold tracking-tight text-4xl md:text-5xl lg:text-6xl leading-[1.08] text-ink max-w-2xl">
+              Proyectos que hablan por sí solos.
+            </h2>
+          </div>
+          <p class="text-ink-soft text-lg leading-[1.7] max-w-md">
+            Cada proyecto se entrega con renders, maquetas y planos ejecutivos. Elige un proyecto para verlo en grande y toca su imagen para ver el recorrido.
           </p>
         </div>
 
-        <div class="mt-14 md:mt-20 grid md:grid-cols-3 gap-6 md:gap-8">
-          <!-- Project 1 -->
-          <button type="button" class="group text-left portfolio-card rounded-lg overflow-hidden bg-surface border border-line hover:shadow-card-hover transition-[transform,box-shadow] duration-300 hover:translate-y-[-2px]"
-            data-project="0" data-reveal>
-            <div class="relative aspect-[4/3] overflow-hidden bg-muted">
-              <img src="/src/brand_assets/proyecto1-render.jpeg" alt="Casa Regional Mexicana — render exterior" class="absolute inset-0 w-full h-full object-cover transition-transform duration-500 group-hover:scale-[1.03]">
-              <div class="absolute top-3 left-3 bg-bg/90 text-ink text-xs font-semibold px-2.5 py-1 rounded">01</div>
-            </div>
-            <div class="p-5 md:p-6">
-              <h3 class="font-display font-bold text-xl text-ink group-hover:text-accent transition-colors">Casa Regional Mexicana</h3>
-              <p class="mt-2 text-ink-soft text-sm leading-relaxed">Residencia unifamiliar con bóveda de ladrillo, integración a patio y lenguaje regional contemporáneo.</p>
-              <p class="mt-4 text-xs text-ink/60 tracking-wider uppercase">Tulancingo · 2024 · 245 m²</p>
-            </div>
-          </button>
+        <!-- El proyecto con .is-active ocupa el primer plano; main.js intercambia cual es -->
+        <div class="pf mt-12 md:mt-16" data-pf>
 
-          <!-- Project 2 -->
-          <button type="button" class="group text-left portfolio-card rounded-lg overflow-hidden bg-surface border border-line hover:shadow-card-hover transition-[transform,box-shadow] duration-300 hover:translate-y-[-2px] md:translate-y-8"
-            data-project="1" data-reveal>
-            <div class="relative aspect-[4/3] overflow-hidden bg-muted">
-              <img src="https://placehold.co/1600x1000/2A2520/D4A574?text=Proyecto+02&font=playfair" alt="Residencia Minimalista — render exterior" class="absolute inset-0 w-full h-full object-cover transition-transform duration-500 group-hover:scale-[1.03]">
-              <div class="absolute top-3 left-3 bg-bg/90 text-ink text-xs font-semibold px-2.5 py-1 rounded">02</div>
+          <article class="pf-project is-active" data-project="0" aria-labelledby="pf-name-0" data-reveal>
+            <div class="pf-media">
+              <img class="pf-img" src="/src/brand_assets/portafolio/proyecto1-render-1280.jpeg" srcset="/src/brand_assets/portafolio/proyecto1-render-1280.jpeg 1280w, /src/brand_assets/portafolio/proyecto1-render.jpeg 2400w" sizes="(min-width: 80rem) 1216px, calc(100vw - 2.5rem)" alt="Casa Regional Mexicana, render exterior" width="2400" height="1340" loading="lazy" decoding="async">
+              <button type="button" class="pf-open" data-pf-open aria-label="Abrir en pantalla completa: Casa Regional Mexicana">
+                <span class="pf-open-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M15 3h6v6M9 21H3v-6M21 3l-7 7M3 21l7-7"/></svg></span>
+              </button>
             </div>
-            <div class="p-5 md:p-6">
-              <h3 class="font-display font-bold text-xl text-ink group-hover:text-accent transition-colors">Residencia Minimalista</h3>
-              <p class="mt-2 text-ink-soft text-sm leading-relaxed">Volúmenes puros, luz controlada y paleta monocromática. Una casa que se vive desde el interior.</p>
-              <p class="mt-4 text-xs text-ink/60 tracking-wider uppercase">Pachuca · 2025 · 180 m²</p>
+            <div class="pf-views" role="group" aria-label="Vista del proyecto">
+              <button type="button" data-pf-view="exterior" aria-pressed="true">Exterior</button>
+              <button type="button" data-pf-view="interior" aria-pressed="false">Interior</button>
+              <button type="button" data-pf-view="maqueta" aria-pressed="false">Maqueta</button>
+              <button type="button" data-pf-view="plano" aria-pressed="false">Plano</button>
             </div>
-          </button>
+            <div class="pf-levels" role="group" aria-label="Nivel" hidden>
+              <button type="button" data-pf-level="0" aria-pressed="true">Planta baja</button>
+              <button type="button" data-pf-level="1" aria-pressed="false">Planta alta</button>
+            </div>
+            <div class="pf-info">
+              <div>
+                <h3 id="pf-name-0" class="pf-name">Casa Regional Mexicana</h3>
+                <p class="pf-meta">Habitacional. Tulancingo, 2024, 245&nbsp;m²</p>
+                <p class="pf-desc">Residencia unifamiliar con bóveda de ladrillo, integración a patio y lenguaje regional contemporáneo.</p>
+                <button type="button" class="pf-gallery" data-pf-open>Ver galería completa</button>
+              </div>
+              <dl class="pf-facts">
+                <div><dt>Tipo</dt><dd>Habitacional</dd></div>
+                <div><dt>Lugar</dt><dd>Tulancingo</dd></div>
+                <div><dt>Año</dt><dd>2024</dd></div>
+                <div><dt>Superficie</dt><dd>245&nbsp;m²</dd></div>
+              </dl>
+            </div>
+            <button type="button" class="pf-select" data-pf-select aria-label="Ver en primer plano: Casa Regional Mexicana"></button>
+          </article>
 
-          <!-- Project 3 -->
-          <button type="button" class="group text-left portfolio-card rounded-lg overflow-hidden bg-surface border border-line hover:shadow-card-hover transition-[transform,box-shadow] duration-300 hover:translate-y-[-2px]"
-            data-project="2" data-reveal>
-            <div class="relative aspect-[4/3] overflow-hidden bg-muted">
-              <img src="https://placehold.co/1600x1000/2A2520/D4A574?text=Proyecto+03&font=playfair" alt="Local Comercial — render exterior" class="absolute inset-0 w-full h-full object-cover transition-transform duration-500 group-hover:scale-[1.03]">
-              <div class="absolute top-3 left-3 bg-bg/90 text-ink text-xs font-semibold px-2.5 py-1 rounded">03</div>
+          <article class="pf-project" data-project="1" aria-labelledby="pf-name-1" data-reveal>
+            <div class="pf-media">
+              <img class="pf-img" src="https://placehold.co/1600x1000/2A2520/D4A574?text=Proyecto+02&font=playfair" alt="Residencia Minimalista, render exterior" width="1600" height="1000" loading="lazy" decoding="async">
+              <button type="button" class="pf-open" data-pf-open aria-label="Abrir en pantalla completa: Residencia Minimalista">
+                <span class="pf-open-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M15 3h6v6M9 21H3v-6M21 3l-7 7M3 21l7-7"/></svg></span>
+              </button>
             </div>
-            <div class="p-5 md:p-6">
-              <h3 class="font-display font-bold text-xl text-ink group-hover:text-accent transition-colors">Local Comercial</h3>
-              <p class="mt-2 text-ink-soft text-sm leading-relaxed">Adaptación de local comercial con fachada activa, doble altura y criterios de eficiencia energética.</p>
-              <p class="mt-4 text-xs text-ink/60 tracking-wider uppercase">Tulancingo · 2025 · 95 m²</p>
+            <div class="pf-views" role="group" aria-label="Vista del proyecto">
+              <button type="button" data-pf-view="exterior" aria-pressed="true">Exterior</button>
+              <button type="button" data-pf-view="interior" aria-pressed="false">Interior</button>
+              <button type="button" data-pf-view="maqueta" aria-pressed="false">Maqueta</button>
+              <button type="button" data-pf-view="plano" aria-pressed="false">Plano</button>
             </div>
-          </button>
+            <div class="pf-levels" role="group" aria-label="Nivel" hidden>
+              <button type="button" data-pf-level="0" aria-pressed="true">Planta baja</button>
+              <button type="button" data-pf-level="1" aria-pressed="false">Planta alta</button>
+            </div>
+            <div class="pf-info">
+              <div>
+                <h3 id="pf-name-1" class="pf-name">Residencia Minimalista</h3>
+                <p class="pf-meta">Habitacional. Pachuca, 2025, 180&nbsp;m²</p>
+                <p class="pf-desc">Volúmenes puros, luz controlada y paleta monocromática. Una casa que se vive desde el interior.</p>
+                <button type="button" class="pf-gallery" data-pf-open>Ver galería completa</button>
+              </div>
+              <dl class="pf-facts">
+                <div><dt>Tipo</dt><dd>Habitacional</dd></div>
+                <div><dt>Lugar</dt><dd>Pachuca</dd></div>
+                <div><dt>Año</dt><dd>2025</dd></div>
+                <div><dt>Superficie</dt><dd>180&nbsp;m²</dd></div>
+              </dl>
+            </div>
+            <button type="button" class="pf-select" data-pf-select aria-label="Ver en primer plano: Residencia Minimalista"></button>
+          </article>
+
+          <article class="pf-project" data-project="2" aria-labelledby="pf-name-2" data-reveal>
+            <div class="pf-media">
+              <img class="pf-img" src="https://placehold.co/1600x1000/2A2520/D4A574?text=Proyecto+03&font=playfair" alt="Local Comercial, render exterior" width="1600" height="1000" loading="lazy" decoding="async">
+              <button type="button" class="pf-open" data-pf-open aria-label="Abrir en pantalla completa: Local Comercial">
+                <span class="pf-open-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M15 3h6v6M9 21H3v-6M21 3l-7 7M3 21l7-7"/></svg></span>
+              </button>
+            </div>
+            <div class="pf-views" role="group" aria-label="Vista del proyecto">
+              <button type="button" data-pf-view="exterior" aria-pressed="true">Exterior</button>
+              <button type="button" data-pf-view="interior" aria-pressed="false">Interior</button>
+              <button type="button" data-pf-view="maqueta" aria-pressed="false">Maqueta</button>
+              <button type="button" data-pf-view="plano" aria-pressed="false">Plano</button>
+            </div>
+            <div class="pf-levels" role="group" aria-label="Nivel" hidden>
+              <button type="button" data-pf-level="0" aria-pressed="true">Planta baja</button>
+              <button type="button" data-pf-level="1" aria-pressed="false">Planta alta</button>
+            </div>
+            <div class="pf-info">
+              <div>
+                <h3 id="pf-name-2" class="pf-name">Local Comercial</h3>
+                <p class="pf-meta">Comercial. Tulancingo, 2025, 95&nbsp;m²</p>
+                <p class="pf-desc">Adaptación de local comercial con fachada activa, doble altura y criterios de eficiencia energética.</p>
+                <button type="button" class="pf-gallery" data-pf-open>Ver galería completa</button>
+              </div>
+              <dl class="pf-facts">
+                <div><dt>Tipo</dt><dd>Comercial</dd></div>
+                <div><dt>Lugar</dt><dd>Tulancingo</dd></div>
+                <div><dt>Año</dt><dd>2025</dd></div>
+                <div><dt>Superficie</dt><dd>95&nbsp;m²</dd></div>
+              </dl>
+            </div>
+            <button type="button" class="pf-select" data-pf-select aria-label="Ver en primer plano: Local Comercial"></button>
+          </article>
+
         </div>
       </div>
     </section>
@@ -529,36 +594,31 @@
   </div>
 
   <!-- ========== LIGHTBOX ========== -->
-  <dialog id="lightbox" class="lightbox" aria-label="Galería del proyecto">
-    <div class=" relative w-full h-full flex items-center justify-center px-4 md:px-16 py-16 md:py-20">
-      <button type="button" data-lb-close aria-label="Cerrar"
-        class="absolute top-4 right-4 md:top-6 md:right-6 w-11 h-11 rounded-full bg-white/10 hover:bg-white/20 text-white flex items-center justify-center transition-colors z-10">
-        <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg>
+  <dialog id="lightbox" class="lightbox" aria-labelledby="lb-project">
+    <div class="lb-bar">
+      <p id="lb-project" class="lb-project"></p>
+      <p id="lb-counter" class="lb-counter"></p>
+      <button type="button" class="lb-btn" data-lb-close aria-label="Cerrar galería">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>
       </button>
+    </div>
 
-      <figure class="w-full max-w-5xl flex flex-col items-center">
-        <div class="relative group">
-          <img id="lb-image" src="" alt="" class="max-h-[70vh] w-auto max-w-full object-contain rounded shadow-2xl transition-opacity duration-300">
+    <div class="lb-stage" data-lb-stage>
+      <img id="lb-image" src="data:," alt="" draggable="false">
+      <p id="lb-status" class="lb-status" role="status"></p>
+    </div>
 
-        <!-- Navigation arrows anchored to the image container -->
-        <button type="button" data-lb-prev aria-label="Imagen anterior"
-          class="absolute left-2 md:-left-15 top-1/2 -translate-y-1/2 w-10 h-10 md:w-12 md:h-12 rounded-full bg-ink/20 hover:bg-ink/40 text-white border border-white/10 backdrop-blur-md flex items-center justify-center transition-all duration-300 opacity-0 group-hover:opacity-100 z-10 scale-90 group-hover:scale-100">
-          <svg class="w-5 h-5 md:w-6 md:h-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M15 18l-6-6 6-6"/></svg>
-        </button>
-
-        <button type="button" data-lb-next aria-label="Siguiente imagen"
-          class="absolute right-2 md:-right-15 top-1/2 -translate-y-1/2 w-10 h-10 md:w-12 md:h-12 rounded-full bg-ink/20 hover:bg-ink/40 text-white border border-white/10 backdrop-blur-md flex items-center justify-center transition-all duration-300 opacity-0 group-hover:opacity-100 z-10 scale-90 group-hover:scale-100">
-          <svg class="w-5 h-5 md:w-6 md:h-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M9 6l6 6-6 6"/></svg>
-        </button>
-        </div>
-
-        <figcaption class="mt-5 md:mt-7 text-center max-w-2xl">
-          <p id="lb-project" class="text-accent-soft text-xs tracking-[0.25em] uppercase font-semibold"></p>
-          <p id="lb-title" class="mt-2 font-display font-bold text-2xl md:text-3xl text-white"></p>
-          <p id="lb-desc" class="mt-2 text-white/70 text-sm md:text-base leading-relaxed"></p>
-          <p id="lb-counter" class="mt-4 text-white/70 text-xs tracking-wider"></p>
-        </figcaption>
-      </figure>
+    <div class="lb-foot">
+      <button type="button" class="lb-btn" data-lb-prev aria-label="Imagen anterior">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 18l-6-6 6-6"/></svg>
+      </button>
+      <div class="lb-caption" aria-live="polite">
+        <p id="lb-title" class="lb-title"></p>
+        <p id="lb-desc" class="lb-desc"></p>
+      </div>
+      <button type="button" class="lb-btn" data-lb-next aria-label="Siguiente imagen">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg>
+      </button>
     </div>
   </dialog>
 
